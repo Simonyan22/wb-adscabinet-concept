@@ -170,6 +170,9 @@
   .rs-note{font-size:13px;line-height:18px;color:#5E5E69}
   .rs-spin{width:36px;height:36px;border-radius:50%;border:3px solid #EFE6FD;border-top-color:#9C45FD;animation:rsSp .8s linear infinite;margin:40px auto 8px}
   @keyframes rsSp{to{transform:rotate(360deg)}}
+  /* Главная · Ключевые метрики: hover как у строк таблиц инструментов */
+  main [role=button][aria-label*=": перейти к"]:hover{background:#FAFAFC!important;--tw-ring-shadow:0 0 #0000!important;box-shadow:none!important}
+  main [role=button][aria-label*=": перейти к"]:active{background:#F5F5F8!important}
   .rs-toast{position:fixed;top:84px;right:24px;max-width:420px;animation:rsToast .2s ease;z-index:1300;padding:12px 18px;border-radius:12px;background:#1B1B1F;color:#fff;font:500 14px/20px Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.2)}
   /* расписание */
   .rs-hm{display:grid;grid-template-columns:28px repeat(24,minmax(0,1fr));gap:2px;user-select:none}
@@ -803,7 +806,7 @@
   }
 
   function ensureFinance() {
-    if (!/#\/finance/.test(location.hash)) return;
+    if (!/#\/finance/.test(location.hash)) { document.querySelectorAll('[data-rs=cab]').forEach(x => x.remove()); return; }
     const h = [...document.querySelectorAll('main h2')].find(x => x.textContent.replace(/\s+/g, ' ').trim() === 'Баланс и бонусы'); if (!h) return;
     const sec = h.closest('section'); if (!sec || !sec.parentElement) return;
     let c = sec.parentElement.querySelector(':scope > [data-rs=cab]');
